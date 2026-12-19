@@ -1,0 +1,30 @@
+x-shared: &shared
+  KEYCLOAK_ISSUER: ${KEYCLOAK_ISSUER:?set issuer}
+  KEYCLOAK_INTERNAL: ${KEYCLOAK_INTERNAL:?set internal realm URL}
+  WEB_CLIENT_ID: ${WEB_CLIENT_ID:?set client ID}
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    ports: ["127.0.0.1:5001:5001"]
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    environment:
+      <<: *shared
+      API_AUDIENCE: ${API_AUDIENCE:?set audience}
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile.web
+    depends_on: [api]
+    ports: ["127.0.0.1:5000:5000"]
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    environment:
+      <<: *shared
+      WEB_ORIGIN: ${WEB_ORIGIN:?set web origin}
+      API_URL: http://api:5001
+      WEB_CLIENT_SECRET: ${WEB_CLIENT_SECRET:?set client secret}
+      APP_SECRET: ${APP_SECRET:?generate app secret}
+      SESSION_DB: /tmp/iss/sessions.db
+    tmpfs:
+      - /tmp/iss:uid=10001,gid=10001,mode=0700

@@ -1,0 +1,46 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- python
+cachedir: .pytest_cache
+rootdir: ISS
+collecting ... collected 34 items
+
+tests/test_api.py::test_matrix[administrator-/admin/accounts-200] PASSED [  2%]
+tests/test_api.py::test_matrix[administrator-/manager/reports-403] PASSED [  5%]
+tests/test_api.py::test_matrix[administrator-/user/workspace-403] PASSED [  8%]
+tests/test_api.py::test_matrix[manager-/admin/accounts-403] PASSED       [ 11%]
+tests/test_api.py::test_matrix[manager-/manager/reports-200] PASSED      [ 14%]
+tests/test_api.py::test_matrix[manager-/user/workspace-403] PASSED       [ 17%]
+tests/test_api.py::test_matrix[standard_user-/admin/accounts-403] PASSED [ 20%]
+tests/test_api.py::test_matrix[standard_user-/manager/reports-403] PASSED [ 23%]
+tests/test_api.py::test_matrix[standard_user-/user/workspace-200] PASSED [ 26%]
+tests/test_api.py::test_matrix[anonymous-/admin/accounts-401] PASSED     [ 29%]
+tests/test_api.py::test_matrix[anonymous-/manager/reports-401] PASSED    [ 32%]
+tests/test_api.py::test_matrix[anonymous-/user/workspace-401] PASSED     [ 35%]
+tests/test_api.py::test_claims[changes0-401] PASSED                      [ 38%]
+tests/test_api.py::test_claims[changes1-401] PASSED                      [ 41%]
+tests/test_api.py::test_claims[changes2-401] PASSED                      [ 44%]
+tests/test_api.py::test_claims[changes3-401] PASSED                      [ 47%]
+tests/test_api.py::test_claims[changes4-401] PASSED                      [ 50%]
+tests/test_api.py::test_claims[changes5-401] PASSED                      [ 52%]
+tests/test_api.py::test_claims[changes6-403] PASSED                      [ 55%]
+tests/test_api.py::test_claims[changes7-403] PASSED                      [ 58%]
+tests/test_api.py::test_claims[changes8-403] PASSED                      [ 61%]
+tests/test_api.py::test_bad_signature_and_malformed PASSED               [ 64%]
+tests/test_web.py::test_browser_matrix[administrator] PASSED             [ 67%]
+tests/test_web.py::test_browser_matrix[manager] PASSED                   [ 70%]
+tests/test_web.py::test_browser_matrix[standard_user] PASSED             [ 73%]
+tests/test_web.py::test_browser_matrix[anonymous] PASSED                 [ 76%]
+tests/test_web.py::test_id_rejected[changes0] PASSED                     [ 79%]
+tests/test_web.py::test_id_rejected[changes1] PASSED                     [ 82%]
+tests/test_web.py::test_id_rejected[changes2] PASSED                     [ 85%]
+tests/test_web.py::test_id_rejected[changes3] PASSED                     [ 88%]
+tests/test_web.py::test_id_rejected[changes4] PASSED                     [ 91%]
+tests/test_web.py::test_id_rejected[changes5] PASSED                     [ 94%]
+tests/test_web.py::test_state PASSED                                     [ 97%]
+tests/test_web.py::test_logout PASSED                                    [100%]
+
+============================== 34 passed in 0.96s ==============================
+
+Optional Chromium suite (test issuer only)
+.                                                                        [100%]
+1 passed in 3.57s
