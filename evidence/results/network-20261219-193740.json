@@ -1,0 +1,115 @@
+{
+  "suite": "network",
+  "started": "2026-12-19T19:37:39+03:00",
+  "target": {
+    "KC_URL": "http://localhost:8081",
+    "REALM": "ISS-Security",
+    "WEB_URL": "http://localhost:5000",
+    "API_URL": "http://localhost:5001",
+    "MAILPIT_URL": "http://localhost:8025"
+  },
+  "results": [
+    {
+      "id": "NET-03",
+      "name": "Keycloak admin console reachability",
+      "expected": "Documented (restrict in production)",
+      "actual": "200 from localhost:8081",
+      "status": "RECORDED",
+      "notes": "reachable from the tester machine",
+      "time": "2026-12-19T19:37:39+03:00",
+      "evidence": {
+        "request": "GET http://localhost:8081/admin/master/console/",
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/html; charset=utf-8"
+        },
+        "body": "<!doctype html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\">\n    <link rel=\"icon\" type=\"image/svg+xml\" href=\"/re"
+      }
+    },
+    {
+      "id": "NET-04",
+      "name": "HTTP security headers",
+      "expected": "Present on web app and Keycloak",
+      "actual": "missing -> keycloak: all present; web: all present; api: all present",
+      "status": "PASS",
+      "notes": "",
+      "time": "2026-12-19T19:37:40+03:00",
+      "evidence": {
+        "keycloak": {
+          "Content-Security-Policy": "frame-src 'self'; frame-ancestors 'self'; object-src 'none';",
+          "Referrer-Policy": "no-referrer",
+          "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
+          "X-Content-Type-Options": "nosniff",
+          "X-Frame-Options": "SAMEORIGIN",
+          "X-Robots-Tag": "none"
+        },
+        "web": {
+          "Server": "gunicorn",
+          "X-Content-Type-Options": "nosniff",
+          "Referrer-Policy": "no-referrer",
+          "Content-Security-Policy": "default-src 'self'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'; form-action 'self' http://localhost:8081/realms/ISS-Security/protocol/openid-connect/logout"
+        },
+        "api": {
+          "Server": "gunicorn",
+          "X-Content-Type-Options": "nosniff",
+          "Referrer-Policy": "no-referrer",
+          "Content-Security-Policy": "default-src 'self'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'; form-action 'self'"
+        }
+      }
+    },
+    {
+      "id": "NET-05",
+      "name": "TRACE method",
+      "expected": "Not allowed",
+      "actual": "keycloak 405, web 405, api 405",
+      "status": "PASS",
+      "notes": "",
+      "time": "2026-12-19T19:37:40+03:00"
+    },
+    {
+      "id": "NET-06",
+      "name": "CORS with foreign Origin on API",
+      "expected": "Foreign origin not allowed",
+      "actual": "preflight 405, ACAO='-', credentials='-'",
+      "status": "PASS",
+      "notes": "",
+      "time": "2026-12-19T19:37:40+03:00",
+      "evidence": {
+        "request": "OPTIONS http://localhost:5001/user/workspace",
+        "status": 405,
+        "headers": {
+          "Server": "gunicorn",
+          "Content-Type": "text/html; charset=utf-8"
+        },
+        "body": "<!doctype html>\n<html lang=en>\n<title>405 Method Not Allowed</title>\n<h1>Method Not Allowed</h1>\n<p>The method is not allowed for the requested URL.</p>\n"
+      }
+    },
+    {
+      "id": "NET-07",
+      "name": "Mailpit UI reachability",
+      "expected": "Lab only (finding if exposed)",
+      "actual": "200, reachable without login",
+      "status": "RECORDED",
+      "notes": "fine for the lab, never expose a real mail catcher",
+      "time": "2026-12-19T19:37:40+03:00"
+    },
+    {
+      "id": "NET-08",
+      "name": "Transport encryption",
+      "expected": "Documented (lab uses HTTP)",
+      "actual": "KC_URL=http, WEB_URL=http, API_URL=http, MAILPIT_URL=http",
+      "status": "RECORDED",
+      "notes": "plain HTTP: tokens and passwords travel unencrypted on the lab network",
+      "time": "2026-12-19T19:37:40+03:00"
+    },
+    {
+      "id": "NET-09",
+      "name": "OIDC discovery issuer value",
+      "expected": "Matches configured issuer",
+      "actual": "http://localhost:8081/realms/ISS-Security",
+      "status": "PASS",
+      "notes": "alt URL gives the same issuer (hostname fixed)",
+      "time": "2026-12-19T19:37:40+03:00"
+    }
+  ]
+}
