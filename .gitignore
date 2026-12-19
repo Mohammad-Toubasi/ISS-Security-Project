@@ -15,3 +15,11 @@ __pycache__/
 
 keycloak/private/
 evidence/private/
+
+# Local testing environments
+.venv-security/
+.pytest_cache/
+
+# Private security testing configuration
+config/*.env
+.state/

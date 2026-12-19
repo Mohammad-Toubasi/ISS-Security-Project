@@ -70,6 +70,60 @@ services:
     networks:
       - iss-network
 
+  api:
+    build:
+      context: ./application
+      dockerfile: Dockerfile.api
+
+    container_name: iss-api
+    restart: unless-stopped
+
+    ports:
+      - "127.0.0.1:5001:5001"
+
+    environment:
+      KEYCLOAK_ISSUER: ${KEYCLOAK_ISSUER}
+      KEYCLOAK_INTERNAL: ${KEYCLOAK_INTERNAL}
+      WEB_CLIENT_ID: ${WEB_CLIENT_ID}
+      API_AUDIENCE: ${API_AUDIENCE}
+
+    depends_on:
+      - keycloak
+
+    networks:
+      - iss-network
+
+  web:
+    build:
+      context: ./application
+      dockerfile: Dockerfile.web
+
+    container_name: iss-web
+    restart: unless-stopped
+
+    ports:
+      - "127.0.0.1:5000:5000"
+
+    environment:
+      KEYCLOAK_ISSUER: ${KEYCLOAK_ISSUER}
+      KEYCLOAK_INTERNAL: ${KEYCLOAK_INTERNAL}
+      WEB_CLIENT_ID: ${WEB_CLIENT_ID}
+      WEB_ORIGIN: ${WEB_ORIGIN}
+      API_URL: http://api:5001
+      WEB_CLIENT_SECRET: ${WEB_CLIENT_SECRET}
+      APP_SECRET: ${APP_SECRET}
+      SESSION_DB: /tmp/iss/sessions.db
+
+    tmpfs:
+      - /tmp/iss:uid=10001,gid=10001,mode=0700
+
+    depends_on:
+      - api
+      - keycloak
+
+    networks:
+      - iss-network
+
 volumes:
   postgres_data:
   mailpit_data:

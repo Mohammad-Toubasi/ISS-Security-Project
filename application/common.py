@@ -13,7 +13,7 @@ def url(name, internal=False):
     parts = urlsplit(value)
     local = {"localhost", "127.0.0.1"}
     if internal:
-        local.update({"host.docker.internal", "api"})
+        local.update({"host.docker.internal", "api", "keycloak"})
     if (
         not parts.hostname
         or parts.username
